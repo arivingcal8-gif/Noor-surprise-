@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إلى نور ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ font-family:Tahoma,Arial,sans-serif;
+ background:linear-gradient(145deg,#ffe4ed,#f6c6d8,#f9e5f0);
+ color:#71334d;text-align:center;
+ overflow:hidden;
+}
+.page{
+ display:none;min-height:100vh;
+ padding:35px 22px;
+ align-items:center;justify-content:center;
+ flex-direction:column;
+ animation:appear .7s ease;
+}
+.page.active{display:flex}
+h1{font-size:30px;line-height:1.6}
+p{font-size:19px;line-height:2;max-width:520px}
+button{
+ border:0;border-radius:30px;
+ background:#c52d59;color:white;
+ padding:15px 30px;font-size:18px;
+ margin:12px;cursor:pointer;
+ box-shadow:0 5px 15px #b85b7c55;
+}
+.heart{
+ font-size:100px;
+ animation:beat 1s infinite;
+}
+.small{font-size:35px;animation:float 3s infinite}
+@keyframes beat{
+ 50%{transform:scale(1.18)}
+}
+@keyframes float{
+ 50%{transform:translateY(-15px)}
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
+}
+#rain span{
+ position:fixed;top:-30px;
+ animation:fall 5s linear infinite;
+ pointer-events:none;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg)}
+}
+</style>
+</head>
+<body>
+
+<div id="rain"></div>
+
+<section class="page active" id="p1">
+ <div class="heart">❤️</div>
+ <h1>نور حبيبتي...</h1>
+ <p>عندي إلك مفاجأة صغيرة، بس أريدج تفتحينها بقلبج قبل عيونج.</p>
+ <button onclick="go(2)">افتحي المفاجأة ❤️</button>
+</section>
+
+<section class="page" id="p2">
+ <div class="small">💕 💗 💕</div>
+ <h1>تعرفين شنو؟</h1>
+ <p>وجودج بحياتي من أجمل الأشياء اللي صارت إلي، وضحكتج وحدها تكدر تغيّر يومي كله.</p>
+ <button onclick="go(3)">كمّلي يا نور ❤️</button>
+</section>
+
+<section class="page" id="p3">
+ <div class="heart">💖</div>
+ <h1>إلى نور عيني</h1>
+ <p>أتمنى تبقين سعيدة، وتتحقق كل أحلامج، وأكون دائماً سبب بابتسامتج وفرحتج. وجودج بحياتي نعمة أحمد ربي عليها.</p>
+ <button onclick="go(4)">باقي مفاجأة أخيرة</button>
+</section>
+
+<section class="page" id="p4">
+ <div class="heart">❤️</div>
+ <h1 style="font-size:42px">A + N</h1>
+ <p>مو بس سنة جديدة أريد أستقبلها وياج، أريد كل سنيني الجاية تكون إنتِ بيها.</p>
+ <h2>أحبج يا نور، وكل عام وإنتِ أجمل أقداري ❤️</h2>
+ <div class="small">💕 💗 💕</div>
+ <button onclick="go(1)">أعيد المفاجأة</button>
+</section>
+
+<script>
+function go(n){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById('p'+n).classList.add('active');
+}
+const rain=document.getElementById('rain');
+for(let i=0;i<22;i++){
+ let s=document.createElement('span');
+ s.textContent='♥';
+ s.style.left=Math.random()*100+'%';
+ s.style.animationDelay=Math.random()*5+'s';
+ s.style.fontSize=(12+Math.random()*20)+'px';
+ s.style.color='#d94c79';
+ rain.appendChild(s);
+}
+</script>
+</body>
+</html>
